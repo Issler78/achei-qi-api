@@ -23,10 +23,10 @@ public class AuthService {
     private final TokenProvider tokenProvider;
 
     public void register(RegisterDTO dto) throws Exception {
-        // verifica se um usuario com o mesmo email já existe
-        UserEntity user = userRepository.findByEmail(dto.email()).orElse(null);
+        // check if user with this email or phone already exists
+        UserEntity user = userRepository.findByEmailOrPhone(dto.email(), dto.phone()).orElse(null);
         if(user != null){
-            throw new BadRequestException("Usuário com este e-mail já existe");
+            throw new BadRequestException("Usuário com este e-mail ou telefone já existe");
         }
 
         try {
@@ -46,9 +46,9 @@ public class AuthService {
     public String login(LoginDTO dto) throws Exception {
         try{
 
-            // tentar logar usuario
-            // por debaixo dos panos, o spring security vai chamar o UserDetailsServiceImpl.loadUserByUsername() para buscar o usuario no banco de dados
-            // apos, vai criptografar a senha informada e comparar com a senha do banco de dados
+            // try loggin user
+            // spring security will call UserDetailsServiceImpl.loadUserByUsername() to fetch the user from the database
+            // if the user is found, spring security will check if the crypted password matches the one in the database
             Authentication auth = authenticationManager.authenticate(
                     new UsernamePasswordAuthenticationToken(
                             dto.email(), dto.password()

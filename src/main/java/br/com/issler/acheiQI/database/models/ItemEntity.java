@@ -1,6 +1,7 @@
 package br.com.issler.acheiQI.database.models;
 
 import br.com.issler.acheiQI.enums.itemCategoryEnum;
+import br.com.issler.acheiQI.enums.qiUnitEnum;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -37,6 +38,10 @@ public class ItemEntity {
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private itemCategoryEnum category;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, name = "qi_unit")
+    private qiUnitEnum qiUnit;
 
     @ManyToOne
     @JoinColumn(name = "user_id", nullable = false)
