@@ -2,7 +2,9 @@ package br.com.issler.acheiQI.controllers;
 
 import br.com.issler.acheiQI.dtos.CategoriesResponse;
 import br.com.issler.acheiQI.dtos.OptionResponse;
+import br.com.issler.acheiQI.dtos.QiUnitsResponse;
 import br.com.issler.acheiQI.enums.itemCategoryEnum;
+import br.com.issler.acheiQI.enums.qiUnitEnum;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -26,6 +28,18 @@ public class MetadataController {
                 ).toList();
 
         return CategoriesResponse.builder().categories(categories).build();
+    }
+
+    @GetMapping("/qi-units")
+    public QiUnitsResponse getQiUnits(){
+        List<OptionResponse> qiUnits = Arrays.stream(qiUnitEnum.values())
+                .map(qiUnit -> OptionResponse.builder()
+                        .label(qiUnit.getValue())
+                        .value(qiUnit.name())
+                        .build()
+                ).toList();
+
+        return QiUnitsResponse.builder().qiUnits(qiUnits).build();
     }
 
 }
