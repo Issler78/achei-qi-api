@@ -23,7 +23,7 @@ Este projeto foi idealizado e desenvolvido em dupla por **Matheus G. Issler** e 
 A base de código foi estruturada com foco em **arquitetura limpa, modularidade e clareza didática** para facilitar a manutenção evolutiva e o entendimento conjunto da equipe, seguindo o padrão internacional de mercado com **código-fonte, identificadores e comentários padronizados em inglês**.
 
 > [!NOTE]
-> **Arquitetura Multi-repositório:** Este repositório contém exclusivamente o **Back-end (API REST)**, executado por padrão na porta **`8090`**. Para conhecer a interface móvel que consome estes serviços, acesse o repositório [**AcheiQI Front-end (Android)**](https://github.com/Issler78/achei-qi-mobile).
+> **Arquitetura Multi-repositório:** Este repositório contém exclusivamente o **Back-end (API REST)**, executado por padrão na porta **`8090`**. Para conhecer a interface móvel que consome estes serviços, acesse o repositório [**AcheiQI Front-end (Android)**](https://github.com/Issler78/Achei-QI).
 
 ---
 
