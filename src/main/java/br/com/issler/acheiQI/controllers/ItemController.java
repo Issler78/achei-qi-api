@@ -35,7 +35,6 @@ public class ItemController {
     @ResponseStatus(HttpStatus.OK)
     public ItemsResponse getAll(@RequestParam(required = false) itemCategoryEnum category) {
         List<ItemEntity> items = itemService.getAll(category);
-        System.out.println(category);
 
         List<ItemResponse> itemsResponse = items.stream().map(item -> ItemResponse.builder()
                 .id(item.getId().toString())
