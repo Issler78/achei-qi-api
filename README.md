@@ -313,7 +313,7 @@ spring:
 jwt:
   key: ${JWT_SECRET}
 supabase:
-  url: [https://lxynqwhgtgimobhlhidp.supabase.co](https://lxynqwhgtgimobhlhidp.supabase.co)
+  url: https://lxynqwhgtgimobhlhidp.supabase.co
   service-key: ${SUPABASE_SERVICE_KEY}
   bucket-name: acheiqi-images
 ```
@@ -322,7 +322,7 @@ supabase:
 
 1. **Clone este repositório:**
    ```bash
-   git clone [https://github.com/Issler78/achei-qi-api.git](https://github.com/Issler78/achei-qi-api.git)
+   git clone https://github.com/Issler78/achei-qi-api.git
    cd achei-qi-api
    ```
 2. **Crie o banco de dados no PostgreSQL:**
